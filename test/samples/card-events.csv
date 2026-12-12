@@ -1,0 +1,7 @@
+ts,host,user,src_ip,action,outcome,severity,message,source
+2026-12-11T20:05:00.000Z,app-01,mona,10.0.0.31,card_redeem,failure,low,"Invalid recharge card code, attempt 1",card-generator
+2026-12-11T20:05:06.000Z,app-01,mona,10.0.0.31,card_redeem,failure,low,"Invalid recharge card code, attempt 2",card-generator
+2026-12-11T20:05:12.000Z,app-01,mona,10.0.0.31,card_redeem,failure,low,"Invalid recharge card code, attempt 3",card-generator
+2026-12-11T20:05:18.000Z,app-01,mona,10.0.0.31,card_redeem,failure,low,"Invalid recharge card code, attempt 4",card-generator
+2026-12-11T20:05:24.000Z,app-01,mona,10.0.0.31,card_redeem,failure,low,"Invalid recharge card code, attempt 5",card-generator
+2026-12-11T20:05:40.000Z,app-01,mona,10.0.0.31,card_redeem,success,low,"Card redeemed successfully",card-generator
