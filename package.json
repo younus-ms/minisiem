@@ -1,0 +1,15 @@
+{
+  "name": "minisiem",
+  "version": "3.0.0",
+  "description": "MiniSIEM - SOC log analysis platform (Arabic/English)",
+  "main": "server/main.js",
+  "scripts": {
+    "start": "node server/main.js",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
