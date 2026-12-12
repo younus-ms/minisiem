@@ -1,0 +1,8 @@
+<38>Dec 11 20:00:00 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51100 ssh2
+<38>Dec 11 20:00:03 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51101 ssh2
+<38>Dec 11 20:00:06 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51102 ssh2
+<38>Dec 11 20:00:09 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51103 ssh2
+<38>Dec 11 20:00:12 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51104 ssh2
+<38>Dec 11 20:00:15 srv-auth-01 sshd[2211]: Failed password for root from 203.0.113.7 port 51105 ssh2
+<34>Dec 11 20:00:40 srv-auth-01 sshd[2211]: Accepted password for root from 203.0.113.7 port 51500 ssh2
+<30>Dec 11 20:00:40 srv-auth-01 sudo: pam_unix(sudo:session): session opened for user root by (uid=0)
