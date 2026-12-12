@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniSIEM</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="login" class="login-wrap" hidden>
+    <form class="login-card" id="login-form" autocomplete="off">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>MiniSIEM</h1>
+          <p class="muted" data-i18n="loginSubtitle"></p>
+        </div>
+      </div>
+      <label class="field">
+        <span data-i18n="token"></span>
+        <input id="token-input" type="password" name="token" spellcheck="false" required>
+      </label>
+      <p class="hint" data-i18n="tokenHint"></p>
+      <p class="error" id="login-error" hidden></p>
+      <button class="btn primary block" type="submit" data-i18n="signIn"></button>
+      <div class="login-lang">
+        <button class="btn ghost small" type="button" id="login-lang">EN / ع</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand small">
+        <span class="logo-dot"></span>
+        <div>
+          <strong>MiniSIEM</strong>
+          <span class="muted tiny" id="version-label"></span>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="status-line"><span class="dot" id="conn-dot"></span><span id="conn-label" class="tiny muted"></span></div>
+        <button class="btn ghost small block" id="logout-btn" type="button" data-i18n="logout"></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2 id="view-title"></h2>
+        <div class="topbar-actions">
+          <button class="btn ghost small" id="sound-btn" type="button" title="sound"></button>
+          <button class="btn ghost small" id="lang-btn" type="button">EN / ع</button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="drawer-title"></h3>
+        <button class="btn ghost small" id="drawer-close" type="button">✕</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+  <script src="/views1.js"></script>
+  <script src="/views2.js"></script>
+</body>
+</html>
