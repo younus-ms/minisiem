@@ -1,101 +1,88 @@
+<div dir="rtl">
+
 # MiniSIEM
 
-![screenshot](docs/screenshot.png)
+</div>
+
+# MiniSIEM
+
+> **تحليل سجلات وكشف أحداث أمنية بقواعد قابلة للتعديل.**
+>
+> Log analysis and security event detection with editable rules.
+
+<div dir="rtl">
+
+## عن المشروع
+
+منصة تحليل سجلات عربي/إنجليزي: تدخل لوجات النظام والشبكة، قواعد كشف مبنية على MITRE، تنبيهات، ولوحة متابعة للـSOC. موجّهة لمختبرات التدريب وفرق الأمن الصغيرة اللي عايزة تشوف الهجمات على بيانات حقيقية أو سيناريو تجريبي، من غير اشتراك أو بنية تحتية كبيرة.
+
+</div>
+
+## About
+
+A bilingual log analysis platform: ingest system and network logs, run MITRE-tagged detection rules, get alerts, and watch a SOC dashboard. Made for training labs and small security teams that want to see attacks on real data or a demo scenario without a subscription or heavy infrastructure.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-login.png" width="440" alt="Token sign-in"><br><sub>صفحة الدخول بالتوكن · Token sign-in</sub></td><td align="center"><img src="docs/screenshots/02-dashboard.png" width="440" alt="SOC dashboard"><br><sub>لوحة SOC · SOC dashboard</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-ingest.png" width="440" alt="Log ingest"><br><sub>إدخال اللوجات · Log ingest</sub></td><td align="center"><img src="docs/screenshots/04-alerts.png" width="440" alt="Alerts"><br><sub>التنبيهات · Alerts</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/05-rules.png" width="440" alt="Rules"><br><sub>القواعد · Rules</sub></td><td align="center"><img src="docs/screenshots/06-mobile.png" width="440" alt="Mobile view"><br><sub>على الموبايل · Mobile view</sub></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- إدخال لوجات من ملفات ولوحات
+- ١٥ قاعدة كشف جاهزة موسومة بتقنيات MITRE
+- سيناريو تجريبي بضغطة لتوليد هجوم وهمي
+- تنبيهات ولوحة SOC بعدادات حية
+- تعديل القواعد من الواجهة
+- توكن دخول ومحاولات محدودة
+
+</div>
+
+## Features
+
+- Log ingest from files and the UI
+- 15 built-in detection rules tagged with MITRE techniques
+- One-click demo scenario that generates a fake attack
+- Alerts and a live SOC dashboard
+- Rules editable from the UI
+- Token sign-in with rate limiting
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+node server/main.js      # port and token from data/config.json
+# or: MINISIEM_PORT=8099 node server/main.js
+```
+
+<div dir="rtl">
+
+السيرفر بيطبع توكن الدخول في التيرمنال، وتلصقه في صفحة الدخول.
+
+</div>
+
+The server prints the sign-in token in the terminal; paste it on the login page.
+
+## Tech stack
+
+Node.js, HTML/CSS/JavaScript, JSON/file storage
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-منصة تحليل سجلات (Logs) وكشف أحداث أمنية، عربي وإنجليزي: إدخال لوجات من ملفات النظام والشبكة، قواعد كشف، تنبيهات، ولوحة متابعة للـ SOC.
-
-الصورة اللي فوق من التشغيل الفعلي: دخلت بالتوكن اللي السيرفر ولّده، وظهرت لوحة المتابعة على تركيب جديد (مافيش أحداث داخلة لسه، فكل العدادات صفر و 15 من 15 قاعدة شغالة).
-
-### اللي بيعمل
-
-- لوحة متابعة: أحداث 24 ساعة، محاولات فاشلة، تنبيهات مفتوحة، أعلى درجة خطورة، مصادر اللوج، وأكثر المستخدمين و IPs، وتقنيات MITRE، وخريطة نشاط 7 أيام.
-- قواعد كشف (15 قاعدة ظاهرة في اللوحة)، وتنبيهات، وسجل تدقيق.
-- إدخال لوجات من الواجهة، وقائمة أحداث قابلة للفلترة، وصفحات للتحقيق والتنبيهات والإعدادات.
-- توكن دخول بيتولّد تلقائيًا ويتحفظ في `data/config.json` ويُطبع في نافذة السيرفر.
-- عربي وإنجليزي مع تبديل من الواجهة.
-
-### التشغيل
-
-المتطلب: Node.js 18 أو أحدث. مافيش `npm install`.
-
-```bash
-node server/main.js                  # ثم افتح http://localhost:8099
-MINISIEM_PORT=8200 node server/main.js
-npm test                             # اختبارات
-```
-
-التوكن: موجود في `data/config.json` أو مطبوع في نافذة السيرفر أول تشغيل.
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Node 22.24 لينكس:
-
-- تشغيل `node server/main.js`، والتوكن اتولّد في `data/config.json`، والدخول بيه، وفتح لوحة المتابعة. الصورة فوق من الجلسة دي.
-
-ما اتجرّبش:
-
-- مافيش لوجات حقيقية من شبكة أو سيرفر في الجلسة دي، فاللوحة فاضية. تحليل الأحداث وقواعد الكشف ما اتجربوش على بيانات فعلية هنا.
-- `npm test` ما اتشغّلش في الجلسة دي.
-- مافيش إرسال تنبيهات بريد أو webhook حقيقي.
-- ما اتجرّبش على موبايل ولا على متصفحات غير Chrome.
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `MiniSIEM-v3.zip` نسخة كاملة
-
----
-
-## English
-
-### What this is
-
-A log analysis and security event detection platform, in Arabic and English: ingest system and network logs, apply detection rules, raise alerts, and watch a SOC dashboard.
-
-The image above is a real run: I signed in with the token the server generated and the dashboard appeared on a fresh install (no events ingested yet, so the counters are zero and 15 of 15 rules are active).
-
-### What works
-
-- A dashboard: events in 24 hours, failed attempts, open alerts, highest severity, log sources, top users and IPs, MITRE techniques, and a seven-day activity map.
-- Detection rules (15 shown on the dashboard), alerts, and an audit log.
-- Log ingestion from the interface, a filterable event list, and investigation, alerts and settings pages.
-- An access token generated on first start, stored in `data/config.json` and printed in the server window.
-- Arabic and English with an in-interface switch.
-
-### How to run
-
-Requirement: Node.js 18 or newer. No `npm install`.
-
-```bash
-node server/main.js                  # then open http://localhost:8099
-MINISIEM_PORT=8200 node server/main.js
-npm test                             # tests
-```
-
-The token lives in `data/config.json`, or is printed in the server window on first start.
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Node 22.24 on Linux:
-
-- Ran `node server/main.js`, the token was generated in `data/config.json`, signed in with it, and opened the dashboard. The image above is that session.
-
-Not tested:
-
-- No real logs from a network or server in this session, so the dashboard is empty. Event analysis and detection rules were not exercised on real data here.
-- `npm test` was not run in this session.
-- No real email or webhook alerting.
-- Not tested on mobile or on browsers other than Chrome.
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `MiniSIEM-v3.zip`: the full build
+</div>
